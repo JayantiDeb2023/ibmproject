@@ -19,8 +19,7 @@ public class SkillServiceImpl implements SkillsService{
 
 	@Override
 	public Skills getskillsbyid(int id) {
-		// TODO Auto-generated method stub
-		return repo.findById(id).get();
+		return repo.findById(id).orElse(null);
 	}
 
 	@Override
@@ -31,7 +30,7 @@ public class SkillServiceImpl implements SkillsService{
 
 	@Override
 	public Skills updateskill(int id,Skills skill) {
-		Skills k=repo.findById(id).get();
+		Skills k=repo.findById(id).orElse(null);
 		if(k!=null)
 		{
 			k.setSkillname(skill.getSkillname());
@@ -46,7 +45,7 @@ public class SkillServiceImpl implements SkillsService{
 	@Override
 	public String deleteskills(int id) {
 		String s=null;
-		Skills k=repo.findById(id).get();
+		Skills k=repo.findById(id).orElse(null);
 		if(k!=null)
 		{repo.delete(k);
 		 s="done";
