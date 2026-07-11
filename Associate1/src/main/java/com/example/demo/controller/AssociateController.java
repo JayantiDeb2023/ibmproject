@@ -6,7 +6,6 @@ import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -42,17 +41,6 @@ public class AssociateController {
 	public ResponseEntity<List<Associate>> getallassociate()
 	{
 		return ResponseEntity.status(HttpStatus.ACCEPTED).body(service.getallassociate());
-	}
-	@ExceptionHandler
-	public ResponseEntity<?> handleException(AssociateNotCreatedException e)
-		{e.setErrorReportringTime(System.currentTimeMillis());
-		e.setStatusCode(HttpStatus.NOT_FOUND.value());
-		
-		StringBuffer sb=new StringBuffer();
-		sb.append(e.getMessage());
-		sb.append(e.getErrorReportringTime());
-		sb.append(e.getStatusCode());
-		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(sb);
 	}
 	@GetMapping("/getassociatebyid/{id}")
 	public ResponseEntity<Associate> getAssociateById(@PathVariable("id") int id)

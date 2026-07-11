@@ -32,14 +32,11 @@ public class AssociateServiceImpl implements AssociateService{
 
 	@Override
 	public Associate findassociatebyid(int id) {
-		Associate ass=associaterepo.findById(id).get();
-		if(ass!=null)
-			return ass;
-		return null;
+		return associaterepo.findById(id).orElse(null);
 	}
 
 	public String deleteassociatebyid(int id) {
-		Associate ass=associaterepo.findById(id).get();
+		Associate ass=associaterepo.findById(id).orElse(null);
 		String s=null;
 		if(ass!=null)
 			{associaterepo.delete(ass);
@@ -48,7 +45,9 @@ public class AssociateServiceImpl implements AssociateService{
 	}
    public Associate updateassociate(int id,Associate a)
    {
-	   Associate ass=associaterepo.findById(id).get();
+	   Associate ass=associaterepo.findById(id).orElse(null);
+	   if(ass==null)
+		   return null;
 	   ass.setAssociatefirstname(a.getAssociatefirstname());
 	   ass.setAssociatelastname(a.getAssociatelastname());
 	   ass.setGender(a.getGender());
@@ -89,8 +88,9 @@ public List<Associate> FindByAssociateskillname(String skillname) {
 	}
 	for(int i=0;i<associateid.size();i++)
 	{
-		Associate ass1=associaterepo.findById(associateid.get(i)).get();
-		associates.add(ass1);
+		Associate ass1=associaterepo.findById(associateid.get(i)).orElse(null);
+		if(ass1!=null)
+			associates.add(ass1);
 	}
 	return associates;
 }
