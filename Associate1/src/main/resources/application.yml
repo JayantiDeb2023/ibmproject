@@ -4,9 +4,9 @@ spring:
     application:
          name: associate-service
     datasource:
-       url: jdbc:mysql://localhost:3306/hr
-       username: root
-       password: jayanti@2021
+       url: ${DB_URL:jdbc:mysql://localhost:3306/hr}
+       username: ${DB_USERNAME:root}
+       password: ${DB_PASSWORD:}
     jpa:
        hibernate:
           ddl-auto: create
@@ -24,12 +24,10 @@ eureka:
     service-url:
       defaultZone: http://localhost:8761/eureka
 management:
-   management:
-      endpoints:
-   web:
-      exposure:
-        include:
-        - '*'
+   endpoints:
+      web:
+         exposure:
+            include: health,info
 logging:
   file:
     name: department-service.log  
