@@ -18,6 +18,7 @@ import com.example.demo.exception.SkillNotCreatedException;
 import com.example.demo.exception.SkillNotFoundException;
 import com.example.demo.model.Skills;
 import com.example.demo.service.SkillsService;
+import com.example.demo.util.ErrorResponseBuilder;
 
 import lombok.AllArgsConstructor;
 
@@ -39,14 +40,7 @@ public class SkillsController {
    @ExceptionHandler
    public ResponseEntity<?> handleException(SkillNotCreatedException e)
    {
-	   e.setErrorReportringTime(System.currentTimeMillis());
-		e.setStatusCode(HttpStatus.NOT_FOUND.value());
-		
-		StringBuffer sb=new StringBuffer();
-		sb.append(e.getMessage());
-		sb.append(e.getErrorReportringTime());
-		sb.append(e.getStatusCode());
-		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(sb);
+	   return ErrorResponseBuilder.notFound(e);
    }
    @GetMapping("/getskillsbyid/{id}")
    public ResponseEntity<Skills> getskillsbyid(@PathVariable("id") int id)
@@ -61,14 +55,7 @@ public class SkillsController {
    @ExceptionHandler
    public ResponseEntity<?> handleException(SkillNotFoundException e)
    {
-	   e.setErrorReportringTime(System.currentTimeMillis());
-		e.setStatusCode(HttpStatus.NOT_FOUND.value());
-		
-		StringBuffer sb=new StringBuffer();
-		sb.append(e.getMessage());
-		sb.append(e.getErrorReportringTime());
-		sb.append(e.getStatusCode());
-		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(sb);
+	   return ErrorResponseBuilder.notFound(e);
    }
    @GetMapping("/getallskills")
    public ResponseEntity<List<Skills>> getallskills()

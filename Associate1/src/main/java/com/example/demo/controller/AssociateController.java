@@ -19,6 +19,7 @@ import com.example.demo.exception.AssociateNotCreatedException;
 import com.example.demo.exception.AssociateNotFoundException;
 import com.example.demo.model.Associate;
 import com.example.demo.service.AssociateService;
+import com.example.demo.util.ErrorResponseBuilder;
 
 import lombok.AllArgsConstructor;
 
@@ -45,14 +46,8 @@ public class AssociateController {
 	}
 	@ExceptionHandler
 	public ResponseEntity<?> handleException(AssociateNotCreatedException e)
-		{e.setErrorReportringTime(System.currentTimeMillis());
-		e.setStatusCode(HttpStatus.NOT_FOUND.value());
-		
-		StringBuffer sb=new StringBuffer();
-		sb.append(e.getMessage());
-		sb.append(e.getErrorReportringTime());
-		sb.append(e.getStatusCode());
-		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(sb);
+	{
+		return ErrorResponseBuilder.notFound(e);
 	}
 	@GetMapping("/getassociatebyid/{id}")
 	public ResponseEntity<Associate> getAssociateById(@PathVariable("id") int id)
